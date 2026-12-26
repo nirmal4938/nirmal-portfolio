@@ -1,0 +1,23 @@
+NIRMAL KUMAR
+Full-Stack Software Engineer | MERN Stack | TypeScript | Product Engineering
+
+Professional Summary
+Full-Stack Software Engineer with approximately five years of experience building web applications,
+enterprise workflows, APIs and data-driven systems using modern JavaScript technologies.
+
+Experience Areas
+- Enterprise applications, HRMS and ERP workflows
+- Full-stack web application development
+- Backend APIs and database integration
+- Authentication and authorization
+- IoT monitoring application workflows
+
+Core Technologies
+Frontend: React, JavaScript, TypeScript, Material UI, PrimeReact, Styled Components
+Backend: Node.js, Express.js, REST APIs, GraphQL
+Database: MongoDB, PostgreSQL, MySQL, Prisma, Sequelize
+Engineering: JWT, RBAC, MQTT, Git, API integration, React-Konva
+
+Note
+This downloadable text resume is a concise portfolio placeholder. Replace it with an approved PDF
+or document before publication.
