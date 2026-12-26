@@ -30,7 +30,72 @@ const CaseStudyPage = lazy(() =>
 
 const sectionIds = navigationItems.map((item) => item.id)
 
+const visionDirectionOverrides = [
+  {
+    title: 'Social & Community Technology',
+    theme:
+      'I want to help software strengthen communities, participation and access to essential social services.',
+    areas: [
+      'Community information and civic-support platforms',
+      'Inclusive access to public and community resources',
+      'Tools for collaboration, volunteering and mutual support',
+      'Transparent, locally relevant digital services',
+      'Accessible workflows for underserved communities',
+    ],
+    considerations: [
+      'Human-centered participation',
+      'Trust and responsible data use',
+      'Accessibility and digital inclusion',
+      'Local context and language',
+      'Long-term community stewardship',
+    ],
+  },
+  {
+    title: 'Health & Medicine Technology',
+    theme:
+      'I want to support clearer, safer and more accessible healthcare experiences—always with humility around clinical responsibility.',
+    areas: [
+      'Patient-facing information and navigation platforms',
+      'Healthcare workflow and administrative tools',
+      'Appointment and care-information management',
+      'Accessible health communication interfaces',
+      'Secure, reliable digital health systems',
+    ],
+    considerations: [
+      'Privacy and security by design',
+      'Human oversight and clear accountability',
+      'Reliability and fail-safe behavior',
+      'Role-based access and sensitive data handling',
+      'Responsible use of health information',
+    ],
+  },
+  {
+    title: 'Education Technology',
+    theme:
+      'I want to help education become more accessible, understandable and adaptable to how people actually learn.',
+    areas: [
+      'Learning and progress-tracking platforms',
+      'Interactive and inclusive learning experiences',
+      'Assessment and practice tools',
+      'Open educational resource discovery',
+      'Teacher and learner workflow applications',
+    ],
+    considerations: [
+      'Accessibility and equitable access',
+      'Learner agency and clear feedback',
+      'Responsible use of learner data',
+      'Scalable, maintainable architecture',
+      'Evidence-informed learning workflows',
+    ],
+  },
+] as const
+
 export function HomePage() {
+  const visionDirections = visionDomains.map((domain, index) => ({
+    ...domain,
+    ...visionDirectionOverrides[index],
+  }))
+
   return (
     <div className="portfolio">
       <main id="main-content">
@@ -193,30 +258,32 @@ export function HomePage() {
           <Container>
             <SectionHeading
               id="vision-heading"
-              eyebrow="Long-term interests"
-              title="Where I Want to Build"
-              description="I am interested in applying thoughtful software engineering to domains where technology can improve access, understanding and everyday experiences."
+              eyebrow="A long-term direction"
+              title="Where I Want My Work to Matter"
+              description="My first and enduring aim is to contribute to software that improves social participation, human health and the way people learn."
             />
             <p className="vision-preview__narrative">
-              This interest extends beyond building interfaces and APIs. I want to
-              understand domain-specific problems and design reliable, accessible,
-              maintainable software around them. These areas are directions for
-              future exploration, not claims of established products or domain
-              expertise.
+              I see software as a craft of responsibility: not merely making systems
+              work, but asking for whom they work, what barriers they remove and
+              whose trust they carry. Social, health and education systems demand
+              patience, listening and humility. They are real ambitions for long-term
+              involvement—not a claim of established domain expertise today, but a
+              commitment to learn deeply, collaborate ethically and earn relevance
+              through useful work.
             </p>
             <div className="vision-domain-grid">
-              {visionDomains.map((domain, index) => (
+              {visionDirections.map((domain, index) => (
                 <VisionDomainCard key={domain.title} domain={domain} index={index} />
               ))}
             </div>
             <div className="vision-preview__closing">
               <p>
-                Different domains have different constraints, but the engineering
-                fundamentals remain important: understanding users, designing clear
-                workflows, protecting data and building reliable software that can
-                evolve.
+                The through-line is simple: understand people before prescribing
+                systems, protect dignity and data, design for access, remain honest
+                about limitations and build foundations that can evolve with the
+                communities they serve.
               </p>
-              <TextLink href="#contact">Discuss engineering opportunities</TextLink>
+              <TextLink href="#contact">Start a meaningful conversation</TextLink>
             </div>
           </Container>
         </Section>
