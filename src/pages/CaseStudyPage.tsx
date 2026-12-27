@@ -4,6 +4,32 @@ import { Section } from '../components/layout/Section'
 import { Badge } from '../components/ui/Badge'
 import { Divider } from '../components/ui/Divider'
 import { caseStudies, getCaseStudy } from '../data/caseStudies'
+import { lazy, Suspense } from 'react'
+
+const MiniInvoiceHubVisualization = lazy(() =>
+  import('../components/case-studies/visualizations/MiniInvoiceHubVisualization').then((module) => ({
+    default: module.MiniInvoiceHubVisualization,
+  })),
+)
+
+const HrmsErpVisualization = lazy(() =>
+  import('../components/case-studies/visualizations/HrmsErpVisualization').then((module) => ({
+    default: module.HrmsErpVisualization,
+  })),
+)
+
+const ScadaIotVisualization = lazy(() =>
+  import('../components/case-studies/visualizations/ScadaIotVisualization').then((module) => ({
+    default: module.ScadaIotVisualization,
+  })),
+)
+
+function VisualizationForSlug({ slug }: { slug: string }) {
+  if (slug === 'mini-invoice-hub') return <MiniInvoiceHubVisualization />
+  if (slug === 'hrms-erp') return <HrmsErpVisualization />
+  if (slug === 'scada-iot') return <ScadaIotVisualization />
+  return null
+}
 
 export function CaseStudyPage() {
   const { slug } = useParams<{ slug: string }>()
@@ -84,6 +110,9 @@ export function CaseStudyPage() {
           <p className="content-label">Architecture</p>
           <h2>System flow</h2>
           <p className="case-study__visual-note">{study.visualLabel}</p>
+          <Suspense fallback={<p aria-live="polite">Loading interactive architecture…</p>}>
+            <VisualizationForSlug slug={study.slug} />
+          </Suspense>
           <ol className="architecture-diagram" aria-label={`${study.title} architecture diagram`}>
             {study.architecture.map((step, stepIndex) => (
               <li key={step.label}>
