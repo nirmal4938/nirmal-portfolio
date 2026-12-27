@@ -128,9 +128,23 @@
 
 .hero-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 17rem;
-  align-items: end;
+  grid-template-columns: minmax(0, 1fr) minmax(20rem, 28rem);
+  align-items: center;
   gap: clamp(var(--space-10), 8vw, var(--space-20));
+}
+
+.hero-visual {
+  min-width: 0;
+  border-left: var(--border-width) solid var(--color-border);
+}
+
+.hero-visual__loading {
+  min-height: 420px;
+  display: grid;
+  place-items: center;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
 }
 
 .hero-kicker,
@@ -959,6 +973,10 @@
   .technology-block,
   .contact-layout {
     grid-template-columns: 1fr;
+  }
+
+  .hero-visual {
+    border-left: 0;
   }
 
   .about-story,

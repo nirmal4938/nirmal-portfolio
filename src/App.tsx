@@ -3,15 +3,12 @@ import { Container } from './components/layout/Container'
 import { Section } from './components/layout/Section'
 import { SectionHeading } from './components/shared/SectionHeading'
 import { ExperienceTimeline } from './components/shared/ExperienceTimeline'
-import { SkillCategory } from './components/shared/SkillCategory'
 import { VisionDomainCard } from './components/shared/VisionDomainCard'
 import { Badge } from './components/ui/Badge'
 import { Card } from './components/ui/Card'
 import { Divider } from './components/ui/Divider'
 import { TextLink } from './components/ui/TextLink'
 import {
-  engineeringPrinciples,
-  engineeringSkillCategories,
   experienceEntries,
   navigationItems,
   projects,
@@ -28,13 +25,25 @@ const CaseStudyPage = lazy(() =>
   })),
 )
 
+const AboutSection = lazy(() =>
+  import('./components/about/AboutSection').then((module) => ({
+    default: module.AboutSection,
+  })),
+)
+
+const HeroGlobe = lazy(() =>
+  import('./components/home/HeroGlobe').then((module) => ({
+    default: module.HeroGlobe,
+  })),
+)
+
 const sectionIds = navigationItems.map((item) => item.id)
 
 const visionDirectionOverrides = [
   {
     title: 'Social & Community Technology',
     theme:
-      'I want to help software strengthen communities, participation and access to essential social services.',
+      'I want to help software strengthen communities, participation and access to essential social services. Inspiration: Ushahidi and Mastodon.',
     areas: [
       'Community information and civic-support platforms',
       'Inclusive access to public and community resources',
@@ -53,7 +62,7 @@ const visionDirectionOverrides = [
   {
     title: 'Health & Medicine Technology',
     theme:
-      'I want to support clearer, safer and more accessible healthcare experiences—always with humility around clinical responsibility.',
+      'I want to support clearer, safer and more accessible healthcare experiences—always with humility around clinical responsibility. Inspiration: OpenMRS and Bahmni.',
     areas: [
       'Patient-facing information and navigation platforms',
       'Healthcare workflow and administrative tools',
@@ -72,7 +81,7 @@ const visionDirectionOverrides = [
   {
     title: 'Education Technology',
     theme:
-      'I want to help education become more accessible, understandable and adaptable to how people actually learn.',
+      'I want to help education become more accessible, understandable and adaptable to how people actually learn. Inspiration: Moodle, Khan Academy and Open edX.',
     areas: [
       'Learning and progress-tracking platforms',
       'Interactive and inclusive learning experiences',
@@ -127,79 +136,20 @@ export function HomePage() {
                   </a>
                 </div>
               </div>
-              <aside className="hero-summary" aria-label="Professional summary">
-                <p className="hero-summary__label">Core focus</p>
-                <p>MERN stack</p>
-                <p>TypeScript</p>
-                <p>Product engineering</p>
-                <Divider />
-                <p className="hero-summary__meta">Approximately 5 years of experience</p>
+              <aside className="hero-visual" aria-label="Conceptual engineering network visualization">
+                <Suspense fallback={<div className="hero-visual__loading" aria-live="polite">Loading visualization…</div>}>
+                  <HeroGlobe />
+                </Suspense>
               </aside>
             </div>
           </Container>
         </Section>
 
-        <Section id="about" aria-labelledby="about-heading">
+        <Section id="about" aria-labelledby="about-profile-heading">
           <Container>
-            <SectionHeading
-              id="about-heading"
-              eyebrow="About"
-              title="My approach to software engineering."
-              description="A first-person view of my work across application development, enterprise workflows and database-driven systems."
-            />
-            <div className="about-story">
-              <p className="about-story__lead">
-                I am a Full-Stack Software Engineer who has spent approximately five
-                years building web applications for real operational contexts.
-              </p>
-              <div className="about-story__copy">
-                <p>
-                  My work has brought me across frontend and backend development,
-                  from React interfaces and enterprise workflows to Node.js APIs,
-                  databases and integrations. This range has helped me understand how
-                  application decisions on one side of a system affect the other.
-                </p>
-                <p>
-                  I have worked on enterprise applications, HRMS and ERP systems,
-                  as well as SCADA and IoT monitoring applications. These environments
-                  require attention to user workflows, data movement, authorization
-                  and reliable behavior—not just individual screens.
-                </p>
-                <p>
-                  I approach engineering problems by understanding the workflow,
-                  the data involved and the people who depend on the software. I
-                  prefer clear architectures, maintainable components and predictable
-                  APIs that can be understood and changed responsibly.
-                </p>
-              </div>
-            </div>
-
-            <div className="skills-section">
-              <div className="skills-section__heading">
-                <p className="content-label">Engineering capabilities</p>
-                <h2>Skills organized by the work they support.</h2>
-              </div>
-              <div className="skills-grid">
-                {engineeringSkillCategories.map((category) => (
-                  <SkillCategory key={category.name} category={category} />
-                ))}
-              </div>
-            </div>
-
-            <div className="engineering-philosophy">
-              <div>
-                <p className="content-label">Engineering philosophy</p>
-                <h2>Practical principles for dependable software.</h2>
-              </div>
-              <ol>
-                {engineeringPrinciples.map((principle, index) => (
-                  <li key={principle}>
-                    <span>{String(index + 1).padStart(2, '0')}</span>
-                    <p>{principle}</p>
-                  </li>
-                ))}
-              </ol>
-            </div>
+            <Suspense fallback={<div aria-live="polite">Loading About section…</div>}>
+              <AboutSection />
+            </Suspense>
           </Container>
         </Section>
 
@@ -270,6 +220,8 @@ export function HomePage() {
               involvement—not a claim of established domain expertise today, but a
               commitment to learn deeply, collaborate ethically and earn relevance
               through useful work.
+              The named software is inspiration for study and comparison—not an
+              affiliation, endorsement or claim of expertise with those platforms.
             </p>
             <div className="vision-domain-grid">
               {visionDirections.map((domain, index) => (

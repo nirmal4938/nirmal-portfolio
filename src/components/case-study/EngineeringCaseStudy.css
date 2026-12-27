@@ -1,0 +1,193 @@
+.engineering-case-study {
+  margin-top: var(--section-space);
+  padding-top: var(--space-12);
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.engineering-case-study__heading {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-6);
+  align-items: end;
+  margin-bottom: var(--space-8);
+}
+
+.engineering-case-study__heading h2 {
+  max-width: 48rem;
+  margin: var(--space-3) 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(var(--text-2xl), 4vw, var(--text-3xl));
+  line-height: var(--leading-heading);
+}
+
+.engineering-case-study__label {
+  margin: 0 0 0.35rem;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-align: right;
+  text-transform: uppercase;
+}
+
+.engineering-case-study__canvas-shell {
+  overflow: hidden;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.engineering-case-study__scroll-note {
+  display: none;
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-bottom: var(--border-width) solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.engineering-case-study__canvas-scroll {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  background: var(--color-surface);
+}
+
+.engineering-case-study__stage {
+  display: block;
+  min-width: 880px;
+}
+
+.engineering-case-study__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.engineering-case-study__controls button,
+.engineering-case-study__fallback button {
+  min-height: 2.5rem;
+  padding: 0.55rem 0.8rem;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.engineering-case-study__controls button.is-selected,
+.engineering-case-study__fallback button[aria-pressed="true"] {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-primary-contrast);
+}
+
+.engineering-case-study__controls button:focus-visible,
+.engineering-case-study__fallback button:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--color-focus) 35%, transparent);
+  outline-offset: 2px;
+}
+
+.engineering-case-study__controls .engineering-case-study__reset:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.engineering-case-study__panel {
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.55fr) minmax(0, 1.45fr);
+  gap: var(--space-8);
+  margin-top: var(--space-6);
+  padding: var(--card-padding);
+  border-left: 3px solid var(--color-primary);
+  background: var(--color-surface);
+}
+
+.engineering-case-study__panel h3 {
+  margin: var(--space-2) 0 0;
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+}
+
+.engineering-case-study__panel p {
+  margin-top: 0;
+  color: var(--color-text-secondary);
+  line-height: 1.55;
+}
+
+.engineering-case-study__responsibility {
+  margin-bottom: var(--space-4);
+}
+
+.engineering-case-study__panel ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.engineering-case-study__panel li {
+  padding: 0.35rem 0.65rem;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+.engineering-case-study__panel-empty {
+  grid-column: 1 / -1;
+  margin: 0 !important;
+}
+
+.engineering-case-study__fallback,
+.engineering-case-study__loading {
+  padding: var(--card-padding);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.engineering-case-study__fallback-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-3);
+}
+
+.engineering-case-study__fallback button {
+  display: grid;
+  min-height: 6.5rem;
+  gap: var(--space-2);
+  border-radius: var(--radius-md);
+  text-align: left;
+}
+
+.engineering-case-study__fallback button span {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+}
+
+@media (max-width: 48rem) {
+  .engineering-case-study__heading {
+    grid-template-columns: 1fr;
+  }
+
+  .engineering-case-study__label {
+    text-align: left;
+  }
+
+  .engineering-case-study__scroll-note {
+    display: block;
+  }
+
+  .engineering-case-study__panel {
+    grid-template-columns: 1fr;
+  }
+
+  .engineering-case-study__fallback-grid {
+    grid-template-columns: 1fr;
+  }
+}
